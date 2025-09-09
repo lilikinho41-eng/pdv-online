@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema PDV - Sistema de Vendas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛒 SISTEMA PDV</h1>
+            <div class="info-venda">
+                <span id="data-hora"></span>
+                <span>Vendedor: Operador</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Painel de Produtos -->
+            <div class="painel-produtos">
+                <h2>Produtos</h2>
+                <div class="busca-produto">
+                    <input type="text" id="busca-produto" placeholder="Digite o código ou nome..." onkeyup="buscarProduto()">
+                    <button onclick="buscarProduto()">🔍</button>
+                </div>
+                
+                <div class="lista-produtos" id="lista-produtos">
+                    <!-- Produtos serão carregados aqui -->
+                </div>
+            </div>
+
+            <!-- Carrinho de Vendas -->
+            <div class="carrinho-vendas">
+                <h2>Carrinho de Vendas</h2>
+                <div class="info-cliente">
+                    <input type="text" id="nome-cliente" placeholder="Nome do cliente (opcional)">
+                </div>
+
+                <div class="itens-carrinho" id="itens-carrinho">
+                    <!-- Itens do carrinho aparecerão aqui -->
+                    <div class="carrinho-vazio">Carrinho vazio</div>
+                </div>
+
+                <div class="total-carrinho">
+                    <div class="totais">
+                        <div>Subtotal: <span id="subtotal">R$ 0,00</span></div>
+                        <div>Desconto: <input type="number" id="desconto" value="0" min="0" onchange="calcularTotal()"> %</div>
+                        <div class="total-geral">Total: <span id="total-geral">R$ 0,00</span></div>
+                    </div>
+
+                    <div class="acoes-carrinho">
+                        <button class="btn-cancelar" onclick="cancelarVenda()">❌ Cancelar</button>
+                        <button class="btn-finalizar" onclick="finalizarVenda()">💳 Finalizar Venda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Rápido -->
+        <div class="dashboard">
+            <div class="metricas">
+                <div class="metrica">
+                    <span class="valor" id="total-vendas-hoje">0</span>
+                    <span class="label">Vendas Hoje</span>
+                </div>
+                <div class="metrica">
+                    <span class="valor" id="valor-vendas-hoje">R$ 0,00</span>
+                    <span class="label">Valor Hoje</span>
+                </div>
+                <div class="metrica">
+                    <span class="valor" id="itens-estoque-baixo">0</span>
+                    <span class="label">Estoque Baixo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Finalização -->
+    <div id="modal-finalizar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2>Finalizar Venda</h2>
+            <div id="resumo-venda"></div>
+            <div class="formas-pagamento">
+                <h3>Forma de Pagamento:</h3>
+                <select id="forma-pagamento">
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="debito">Cartão Débito</option>
+                    <option value="credito">Cartão Crédito</option>
+                    <option value="pix">PIX</option>
+                </select>
+                <div id="troco-container" style="display: none;">
+                    <label>Valor recebido:</label>
+                    <input type="number" id="valor-recebido" step="0.01" onchange="calcularTroco()">
+                    <div>Troco: <span id="troco">R$ 0,00</span></div>
+                </div>
+            </div>
+            <button onclick="confirmarVenda()">✅ Confirmar Venda</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

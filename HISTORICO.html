@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Transações - PDV</title>
+    <link rel="stylesheet" href="style-transactions.css">
+</head>
+<body>
+    <div class="transactions-container">
+        <!-- Header -->
+        <header class="transactions-header">
+            <h1>📊 Histórico de Transações</h1>
+            <nav>
+                <a href="index.html" class="btn-voltar">← Voltar ao PDV</a>
+                <a href="admin.html" class="btn-admin">⚙️ Painel Admin</a>
+            </nav>
+        </header>
+
+        <!-- Filtros -->
+        <div class="filters-section">
+            <h2>Filtros</h2>
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label for="filterDate">Data:</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-group">
+                    <label for="filterStatus">Status:</label>
+                    <select id="filterStatus">
+                        <option value="">Todos</option>
+                        <option value="concluida">Concluída</option>
+                        <option value="cancelada">Cancelada</option>
+                        <option value="pendente">Pendente</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterPayment">Pagamento:</label>
+                    <select id="filterPayment">
+                        <option value="">Todos</option>
+                        <option value="dinheiro">Dinheiro</option>
+                        <option value="debito">Cartão Débito</option>
+                        <option value="credito">Cartão Crédito</option>
+                        <option value="pix">PIX</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button onclick="aplicarFiltros()" class="btn-filter">🔍 Aplicar Filtros</button>
+                    <button onclick="limparFiltros()" class="btn-clear">🔄 Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total de Vendas</h3>
+                <span id="total-vendas">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Valor Total</h3>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <div class="stat-card">
+                <h3>Ticket Médio</h3>
+                <span id="ticket-medio">R$ 0,00</span>
+            </div>
+            <div class="stat-card">
+                <h3>Vendas Hoje</h3>
+                <span id="vendas-hoje">0</span>
+            </div>
+        </div>
+
+        <!-- Ações -->
+        <div class="actions-section">
+            <button onclick="exportarCSV()" class="btn-export">📥 Exportar CSV</button>
+            <button onclick="backupDados()" class="btn-backup">💾 Backup</button>
+            <button onclick="restaurarBackup()" class="btn-restore">🔄 Restaurar</button>
+        </div>
+
+        <!-- Lista de Transações -->
+        <div class="transactions-list">
+            <h2>Últimas Transações</h2>
+            <div class="table-container">
+                <table id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Data/Hora</th>
+                            <th>Cliente</th>
+                            <th>Itens</th>
+                            <th>Valor</th>
+                            <th>Pagamento</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Transações serão carregadas aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paginação -->
+        <div class="pagination">
+            <button onclick="mudarPagina(-1)" id="btn-prev">← Anterior</button>
+            <span id="pagina-atual">Página 1</span>
+            <button onclick="mudarPagina(1)" id="btn-next">Próxima →</button>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalDetalhes()">&times;</span>
+            <h2>Detalhes da Venda</h2>
+            <div id="detalhesVenda"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Backup -->
+    <div id="backupModal" class="modal">
+        <div class="modal-content">
+            <h2>Backup de Dados</h2>
+            <textarea id="backupData" rows="10" readonly></textarea>
+            <button onclick="copiarBackup()" class="btn-copy">📋 Copiar</button>
+            <button onclick="fecharModalBackup()" class="btn-close">Fechar</button>
+        </div>
+    </div>
+
+    <script src="transactions.js"></script>
+</body>
+</html>
